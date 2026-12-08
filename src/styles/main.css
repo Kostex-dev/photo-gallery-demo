@@ -1723,3 +1723,110 @@ button { font-family: inherit; }
     padding-top: 8px !important;
   }
 }
+
+/* =========================================
+   FINAL MOBILE PERFECTION (NO CROPPING, VISIBLE TEXT)
+   ========================================= */
+@media (max-width: 768px) {
+  /* 1. ШАПКА: Прозора, в один ряд */
+  .header {
+    position: absolute !important;
+    top: 0; left: 0; width: 100%;
+    background: transparent !important;
+    border: none !important;
+    backdrop-filter: none !important;
+    z-index: 100 !important;
+    padding: 16px 12px !important;
+  }
+  .header-inner {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 0 !important;
+    gap: 8px !important;
+  }
+  .logo-mini-text {
+    font-size: 20px !important;
+    color: #fff !important;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  }
+  .header-actions {
+    display: flex !important;
+    gap: 6px !important;
+  }
+  .btn-minimal {
+    padding: 6px 10px !important;
+    font-size: 9px !important;
+    color: #fff !important;
+    border: 1px solid rgba(255,255,255,0.4) !important;
+    background: rgba(0,0,0,0.3) !important;
+    backdrop-filter: blur(4px) !important;
+    letter-spacing: 0.05em !important;
+  }
+
+  /* 2. ЛОГОТИП: Показуємо ПОВНІСТЮ (contain) по центру */
+  .hero-immersive {
+    height: 100dvh !important;
+    background-color: #0d1e15 !important; /* Колір фону */
+    background-image: none !important; /* Прибираємо старий фон */
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important; /* Центруємо логотип */
+    align-items: center !important;
+    padding: 0 !important;
+  }
+  
+  .hero-immersive-bg {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .hero-img {
+    object-fit: contain !important; /* Картинка влізе повністю */
+    max-height: 75vh !important; /* Трохи місця зверху і знизу */
+    width: 100% !important;
+  }
+
+  /* 3. ТЕКСТ: Білий, з тінню, в самому низу */
+  .hero-immersive::after {
+    display: none !important; /* Прибираємо градієнт, він тут не потрібен */
+  }
+
+  .hero-content-bottom {
+    position: absolute !important;
+    bottom: 30px !important;
+    left: 0 !important;
+    width: 100% !important;
+    padding: 0 16px !important;
+    z-index: 10 !important;
+    text-align: center !important;
+  }
+
+  .hero-title-text {
+    color: #ffffff !important;
+    font-size: 32px !important;
+    margin-bottom: 8px !important;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.9) !important; /* Тінь для читабельності */
+  }
+
+  .hero-subtitle-text {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-size: 10px !important;
+    letter-spacing: 0.15em !important;
+    margin-bottom: 20px !important;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.9) !important;
+  }
+
+  .hero-scroll-btn {
+    color: #fff !important;
+    opacity: 0.9 !important;
+  }
+  .hero-scroll-btn span {
+    text-shadow: 0 2px 10px rgba(0,0,0,0.9) !important;
+  }
+}
