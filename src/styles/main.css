@@ -1830,3 +1830,131 @@ button { font-family: inherit; }
     text-shadow: 0 2px 10px rgba(0,0,0,0.9) !important;
   }
 }
+
+/* =========================================
+   MOBILE V5: FLOATING BOTTOM NAV & LOGO FIX
+   ========================================= */
+@media (max-width: 768px) {
+  /* 1. ХЕДЕР: Залишаємо тільки логотип зверху */
+  .header {
+    position: absolute !important;
+    top: 0; left: 0; width: 100%;
+    background: transparent !important;
+    border: none !important;
+    backdrop-filter: none !important;
+    padding: 20px !important;
+    display: flex;
+    justify-content: center;
+  }
+  .header-inner {
+    justify-content: center !important;
+    padding: 0 !important;
+  }
+  .logo-mini-text {
+    font-size: 24px !important;
+    color: #fff !important;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  }
+  
+  /* 2. НИЖНЯ ПАНЕЛЬ (ЯК НА СКРІНШОТІ) */
+  .header-actions {
+    position: fixed !important;
+    bottom: 20px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: calc(100% - 32px) !important;
+    max-width: 400px !important;
+    background: rgba(30, 40, 35, 0.7) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border-radius: 40px !important;
+    padding: 8px 12px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.1) !important;
+    z-index: 1000 !important;
+  }
+  
+  .btn-minimal {
+    flex-direction: column !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 8px 12px !important;
+    gap: 4px !important;
+    color: #fff !important;
+    flex: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  
+  .btn-minimal span {
+    font-size: 9px !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    opacity: 0.9 !important;
+  }
+
+  .btn-solid {
+    background: transparent !important;
+    color: #fff !important;
+  }
+
+  /* 3. ЛОГОТИП: ПОВЕРТАЄМО І ЦЕНТРУЄМО */
+  .hero-immersive {
+    height: 100dvh !important;
+    background-color: #0d1e15 !important;
+    background-image: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    padding-top: 60px !important;
+    padding-bottom: 120px !important; /* Місце для нижньої панелі */
+  }
+
+  .hero-immersive-bg {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  .hero-img {
+    display: block !important;
+    width: 85% !important;
+    max-width: 350px !important;
+    height: auto !important;
+    object-fit: contain !important;
+    border-radius: 8px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  }
+
+  .hero-immersive::after {
+    display: none !important; /* Прибираємо градієнт */
+  }
+
+  /* 4. ТЕКСТ: Трохи піднімаємо над панеллю */
+  .hero-content-bottom {
+    position: relative !important;
+    bottom: auto !important;
+    left: auto !important;
+    padding: 20px !important;
+    margin-top: 20px !important;
+    text-align: center !important;
+    z-index: 10 !important;
+  }
+
+  .hero-title-text {
+    color: #ffffff !important;
+    font-size: 28px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .hero-subtitle-text {
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-size: 10px !important;
+    margin-bottom: 20px !important;
+  }
+}
