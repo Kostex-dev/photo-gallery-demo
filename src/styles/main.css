@@ -1213,3 +1213,296 @@ button { font-family: inherit; }
 .hero-subtitle-text {
   margin-bottom: 36px !important;
 }
+
+/* =========================================
+   MOBILE RESPONSIVENESS FIXES
+   ========================================= */
+@media (max-width: 768px) {
+  /* 1. Фікс шапки: робимо її акуратною, логотип по центру, кнопки в ряд */
+  .header-inner {
+    flex-direction: column;
+    padding: 16px 16px;
+    gap: 12px;
+  }
+  .logo-mini-text {
+    font-size: 22px;
+    width: 100%;
+    text-align: center;
+  }
+  .header-actions {
+    width: 100%;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+  }
+  .btn-minimal {
+    flex: 1;
+    padding: 8px 4px;
+    font-size: 9px; /* Зменшуємо текст, щоб влізло */
+    text-align: center;
+    white-space: nowrap;
+  }
+  
+  /* Робимо прозорий хедер дійсно прозорим на телефоні */
+  .header-transparent {
+    background: transparent !important;
+    border-bottom: none !important;
+  }
+  .header-transparent .logo-mini-text,
+  .header-transparent .btn-minimal {
+    color: #fff !important;
+    border-color: rgba(255,255,255,0.3) !important;
+  }
+  .header-transparent .btn-solid {
+    background: #fff !important;
+    color: var(--ink) !important;
+  }
+
+  /* 2. Фікс картинки на фоні (щоб не було занадто наближено) */
+  .hero-img {
+    object-position: center 60% !important;
+  }
+
+  /* 3. Виправляємо невидимий заголовок "Події" */
+  .section-header .section-title {
+    color: var(--ink) !important;
+    font-size: 28px !important;
+  }
+  .section-count {
+    color: var(--muted) !important;
+  }
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding-bottom: 16px;
+  }
+
+  /* 4. Трохи зменшуємо відступи в hero-секції */
+  .hero-content-bottom {
+    padding-bottom: 24px !important;
+  }
+  .hero-title-text {
+    font-size: 26px !important;
+  }
+  .hero-subtitle-text {
+    font-size: 10px !important;
+    letter-spacing: 0.15em !important;
+    margin-bottom: 24px !important;
+  }
+  .hero-scroll-btn span {
+    font-size: 9px !important;
+  }
+}
+
+/* =========================================
+   MOBILE EVENTS GRID (2 COLUMNS)
+   ========================================= */
+@media (max-width: 768px) {
+  .events-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  /* Адаптуємо картку під вузьку колонку */
+  .event-content {
+    padding: 12px !important;
+  }
+  
+  .event-title {
+    font-size: 16px !important;
+    margin-bottom: 12px !important;
+    line-height: 1.25 !important;
+  }
+
+  .event-meta-top {
+    font-size: 9px !important;
+    margin-bottom: 6px !important;
+    flex-wrap: wrap;
+    gap: 4px !important;
+  }
+
+  .event-footer {
+    padding-top: 10px !important;
+    font-size: 10px !important;
+  }
+
+  .event-footer svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* Для дуже маленьких екранів (менше 380px) робимо шрифти ще меншими */
+@media (max-width: 380px) {
+  .event-title {
+    font-size: 14px !important;
+  }
+  .event-meta-top {
+    font-size: 8px !important;
+  }
+  .event-footer {
+    font-size: 9px !important;
+  }
+}
+
+/* =========================================
+   ULTIMATE MOBILE RESPONSIVENESS OVERHAUL
+   ========================================= */
+@media (max-width: 768px) {
+  
+  /* 1. ХЕДЕР: Робимо акуратний ряд, щоб нічого не налазило */
+  .header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    background: rgba(15, 28, 20, 0.95) !important; /* Темний фон для мобілки */
+    backdrop-filter: blur(10px) !important;
+    padding: 12px 16px !important;
+  }
+  .header-inner {
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+  }
+  .logo-mini-text {
+    font-size: 20px !important;
+    color: #fff !important;
+    margin: 0 !important;
+  }
+  .header-actions {
+    display: flex !important;
+    gap: 6px !important;
+    width: auto !important;
+  }
+  .btn-minimal {
+    padding: 6px 10px !important;
+    font-size: 9px !important;
+    height: 30px !important;
+    color: #fff !important;
+    border-color: rgba(255,255,255,0.3) !important;
+  }
+  .btn-solid {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  /* 2. ГОЛОВНИЙ ЕКРАН (HERO) */
+  .hero-immersive {
+    padding-top: 80px !important; /* Відступ під шапку */
+    height: 100dvh !important;
+  }
+  .hero-img {
+    object-position: center 45% !important;
+  }
+  .hero-content-bottom {
+    padding-bottom: 40px !important;
+  }
+  .hero-title-text {
+    font-size: 26px !important;
+    margin-bottom: 6px !important;
+  }
+  .hero-subtitle-text {
+    font-size: 10px !important;
+    letter-spacing: 0.1em !important;
+    margin-bottom: 24px !important;
+  }
+
+  /* 3. СЕКЦІЯ ПОДІЙ: Виправляємо невидимий текст і робимо 2 колонки */
+  .events-section {
+    padding: 40px 16px !important;
+  }
+  .section-header {
+    margin-bottom: 24px !important;
+    padding-bottom: 12px !important;
+  }
+  .section-title {
+    color: #111111 !important; /* Чорний текст */
+    font-size: 28px !important;
+  }
+  .section-count {
+    color: #777777 !important;
+    font-size: 12px !important;
+  }
+  
+  /* Сітка подій у 2 колонки */
+  .events-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+  }
+  
+  /* Картки подій на мобільному */
+  .event-card {
+    margin-bottom: 0 !important;
+  }
+  .event-img-box {
+    aspect-ratio: 1 / 1 !important; /* Робимо квадратними для охайності */
+  }
+  .event-content {
+    padding: 12px !important;
+  }
+  .event-meta-top {
+    font-size: 9px !important;
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+    margin-bottom: 6px !important;
+  }
+  .event-title {
+    font-size: 15px !important;
+    line-height: 1.2 !important;
+    margin-bottom: 12px !important;
+  }
+  .event-footer {
+    font-size: 10px !important;
+    padding-top: 8px !important;
+  }
+
+  /* 4. СТОРІНКА АЛЬБОМУ (Галерея) */
+  .album-hero {
+    padding: 100px 16px 40px !important;
+  }
+  .album-title {
+    font-size: 32px !important;
+  }
+  .album-desc {
+    font-size: 14px !important;
+  }
+  .gallery {
+    padding: 20px 8px !important;
+  }
+  .gallery-grid {
+    columns: 2 140px !important; /* 2 колонки для фото */
+    column-gap: 8px !important;
+  }
+  .photo {
+    margin-bottom: 8px !important;
+    border-radius: 6px !important;
+  }
+  .photo .fav {
+    opacity: 1 !important;
+    width: 28px !important;
+    height: 28px !important;
+    top: 6px !important;
+    right: 6px !important;
+  }
+
+  /* 5. ЛАЙТБОКС (Перегляд фото) */
+  .lb-thumb {
+    flex: 0 0 48px !important;
+    height: 48px !important;
+  }
+  .lb-nav {
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 18px !important;
+  }
+  .lb-prev { left: 8px !important; }
+  .lb-next { right: 8px !important; }
+  .lb-top-bar { padding: 12px 16px !important; }
+}
