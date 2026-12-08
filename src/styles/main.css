@@ -1958,3 +1958,66 @@ button { font-family: inherit; }
     margin-bottom: 20px !important;
   }
 }
+
+/* =========================================
+   FINAL MOBILE POLISH (V6)
+   ========================================= */
+@media (max-width: 768px) {
+  /* 1. Прибираємо рамку і тінь у логотипу, робимо його безшовним */
+  .hero-img {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 50vh !important;
+  }
+
+  /* 2. Трохи відсуваємо логотип RIDNI зверху, щоб не налізав на картинку */
+  .header {
+    padding-top: 24px !important;
+  }
+
+  /* 3. Робимо всі кнопки в нижній панелі однаковими (темними) */
+  .header-actions .btn-solid {
+    background: transparent !important;
+    color: #fff !important;
+    border: none !important;
+  }
+
+  /* 4. Ідеально центруємо іконки та текст у нижній панелі */
+  .btn-minimal {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    padding: 8px 0 !important;
+  }
+
+  .btn-minimal svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  /* 5. Коригуємо висоту, щоб текст і кнопка скролу не залазили під нижню панель */
+  .hero-immersive {
+    padding-top: 80px !important;
+    padding-bottom: 100px !important;
+    justify-content: space-between !important;
+  }
+
+  .hero-content-bottom {
+    margin-top: 0 !important;
+    margin-bottom: 20px !important;
+  }
+
+  /* 6. Трохи зменшуємо текст, щоб виглядало витонченіше */
+  .hero-title-text {
+    font-size: 26px !important;
+  }
+  
+  .hero-subtitle-text {
+    font-size: 9px !important;
+    margin-bottom: 16px !important;
+  }
+}
