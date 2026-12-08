@@ -24,8 +24,8 @@ export default function Album({ event }) {
     if (navigator.share) {
       try { await navigator.share({ title: event.name, url }) } catch {}
     } else {
-      try { await navigator.clipboard.writeText(url); alert('Ссылка скопирована') }
-      catch { prompt('Скопируйте ссылку:', url) }
+      try { await navigator.clipboard.writeText(url); alert('Посилання скопійовано') }
+      catch { prompt('Скопіюйте посилання:', url) }
     }
   }
 
@@ -35,15 +35,23 @@ export default function Album({ event }) {
     <div className="app">
       <Header onShare={share} favoritesCount={favorites.length} showBack onBack={goBack} />
       <main>
-        <section className="hero">
-          <h1 className="hero-title">{event.name}</h1>
-          <p className="hero-sub">{event.date} · {event.location} · {event.photos.length} фото · {event.photographer}</p>
-          <p className="hero-desc">{event.description}</p>
+        <section className="album-hero">
+          <div className="album-meta">
+            <span>{event.date}</span>
+            <span className="dot">•</span>
+            <span>{event.location}</span>
+            <span className="dot">•</span>
+            <span>{event.photos.length} фото</span>
+          </div>
+          <h1 className="album-title">{event.name}</h1>
+          <p className="album-desc">{event.description}</p>
         </section>
+        
         <Gallery photos={event.photos} onOpen={setActive} favorites={favorites} onToggleFavorite={toggleFavorite} />
         <ReviewSection />
       </main>
       <Footer />
+      
       {active !== null && (
         <Lightbox photos={event.photos} index={active} onClose={() => setActive(null)} onChange={setActive} />
       )}

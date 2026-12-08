@@ -1,58 +1,60 @@
+import { useState } from 'react'
 import Header from '../components/Header'
 import CoverCard from '../components/CoverCard'
 import Footer from '../components/Footer'
 
 export default function Home({ events }) {
-  const totalPhotos = events.reduce((s, e) => s + e.photos.length, 0)
+  const [imgError, setImgError] = useState(false)
+  const baseUrl = import.meta.env.BASE_URL
+  const bgImage = `${baseUrl}images/logo/ridni-logo.jpg`
+
   const share = async () => {
     const url = window.location.href
     if (navigator.share) {
-      try { await navigator.share({ title: 'Event Galleries', url }) } catch {}
+      try { await navigator.share({ title: 'RIDNI — Фотозвіт', url }) } catch {}
     } else {
-      try { await navigator.clipboard.writeText(url); alert('Ссылка скопирована') }
-      catch { prompt('Скопируйте ссылку:', url) }
+      try { await navigator.clipboard.writeText(url); alert('Посилання скопійовано') }
+      catch { prompt('Скопіюйте посилання:', url) }
     }
   }
+
+  const scrollToEvents = () => {
+    document.getElementById('events')?.scrollIntoView({ behavior: 'smooth' })
+  }
+
   return (
     <div className="app">
       <Header onShare={share} favoritesCount={0} />
       <main>
-        <section className="hero">
-          <div className="hero-inner">
-            <span className="hero-eyebrow">Моменты · Серия 2026</span>
-            <h1 className="hero-title">
-              Истории,<br />
-              <em>которые остаются</em>
-            </h1>
-            <p className="hero-sub">Кураторская коллекция событий — снятых с вниманием к свету, деталям и людям.</p>
-            <div className="hero-stats">
-              <div className="hero-stat">
-                <strong>{String(events.length).padStart(2, '0')}</strong>
-                <span>коллекций</span>
-              </div>
-              <div className="hero-divider" />
-              <div className="hero-stat">
-                <strong>{totalPhotos}</strong>
-                <span>фотографий</span>
-              </div>
-              <div className="hero-divider" />
-              <div className="hero-stat">
-                <strong>2026</strong>
-                <span>сезон</span>
-              </div>
-            </div>
+        <section className="hero-immersive">
+          <div className="hero-immersive-bg">
+            {!imgError ? (
+              <img 
+                src={bgImage} 
+                alt="RIDNI" 
+                className="hero-img" 
+                onError={() => setImgError(true)} 
+              />
+            ) : null}
+          </div>
+          
+          <div className="hero-content-bottom">
+            <h1 className="hero-title-text">Фотозвіт з подій</h1>
+            <p className="hero-subtitle-text">Українська спільнота в Лондоні</p>
+            
+            <button className="hero-scroll-btn" onClick={scrollToEvents}>
+              <span>Дивитись події</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+            </button>
           </div>
         </section>
 
-        <section className="section-head-wrap">
-          <div className="section-head">
-            <h2 className="section-title">Коллекции</h2>
-            <p className="section-sub">Нажмите на событие, чтобы открыть альбом</p>
+        <section className="events-section" id="events">
+          <div className="section-header">
+            <h2 className="section-title">Події</h2>
+            <span className="section-count">{events.length} альбомів</span>
           </div>
-        </section>
-
-        <section className="covers">
-          <div className="covers-grid">
+          <div className="events-grid">
             {events.map((e, i) => <CoverCard key={e.id} event={e} index={i} />)}
           </div>
         </section>
