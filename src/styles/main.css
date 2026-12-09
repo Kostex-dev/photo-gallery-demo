@@ -159,3 +159,29 @@ button { font-family: inherit; }
   .admin-editor-form { padding: 20px; }
   .lb-nav { width: 36px; height: 36px; font-size: 18px; }
 }
+
+/* =========================================
+   ALBUM HERO TEXT FIX (Ensure visibility)
+   ========================================= */
+.album-hero {
+  background: var(--forest) !important;
+  color: #ffffff !important;
+}
+
+.album-title {
+  color: #ffffff !important;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.5) !important;
+}
+
+.album-desc {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.album-meta {
+  color: var(--gold) !important;
+}
+
+/* Трохи зменшимо відступ зверху, щоб не було стільки порожнього місця */
+.album-hero {
+  padding: 100px 20px 50px !important;
+}
