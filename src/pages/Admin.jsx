@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { compressImage } from '../utils/imageUtils'
+import { events as defaultEvents } from '../data/events'
 
 export default function Admin({ events, setEvents, goHome }) {
   const [isAuth, setIsAuth] = useState(false)
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
-
+  
   const [editingId, setEditingId] = useState(null)
   const [name, setName] = useState('')
   const [date, setDate] = useState('')
@@ -16,12 +17,9 @@ export default function Admin({ events, setEvents, goHome }) {
   const [loading, setLoading] = useState(false)
   const [progress, setProgress] = useState('')
 
-  const totalPhotosCount = events.reduce((sum, e) => sum + e.photos.length, 0)
-
   const handleLogin = (e) => {
     e.preventDefault()
-    const hash = btoa(password + "_secure_salt_2026")
-    if (hash === btoa("RidniAdmin#2026_secure_salt_2026")) {
+    if (btoa(password + "_secure_salt_2026") === btoa("RidniAdmin#2026_secure_salt_2026")) {
       setIsAuth(true); setError('')
     } else { setError('Невірний пароль') }
   }
@@ -34,23 +32,16 @@ export default function Admin({ events, setEvents, goHome }) {
   const handlePhotos = async (e) => {
     const files = Array.from(e.target.files)
     if (!files.length) return
-    
     setLoading(true)
     const newPhotos = []
-    
     for (let i = 0; i < files.length; i++) {
       setProgress(`Обробка ${i + 1} з ${files.length}...`)
       const compressed = await compressImage(files[i], 1000)
       newPhotos.push({ id: `new-${Date.now()}-${i}`, src: compressed, alt: name || 'Фото' })
     }
-    
     setPhotos(prev => [...prev, ...newPhotos])
     setProgress('')
     setLoading(false)
-  }
-
-  const handleClearAllPhotos = () => {
-    if (confirm('Ви впевнені, що хочете видалити ВСІ фото з цього альбому?')) setPhotos([])
   }
 
   const resetForm = () => {
@@ -66,17 +57,23 @@ export default function Admin({ events, setEvents, goHome }) {
   const handleSave = (e) => {
     e.preventDefault()
     if (!name || !cover) return alert('Заповніть назву та додайте обкладинку')
-    
-    let updatedEvents = [...events]
+    let updated = [...events]
     if (editingId) {
-      updatedEvents = updatedEvents.map(ev => ev.id === editingId ? { ...ev, name, date, location, description, cover, photos } : ev)
+      updated = updated.map(ev => ev.id === editingId ? { ...ev, name, date, location, description, cover, photos } : ev)
     } else {
-      updatedEvents = [{ id: `custom-${Date.now()}`, name, date, location, description, cover, photos }, ...updatedEvents]
+      updated = [{ id: `custom-${Date.now()}`, name, date, location, description, cover, photos }, ...updated]
     }
-    
-    setEvents(updatedEvents)
-    localStorage.setItem('ridni_custom_events', JSON.stringify(updatedEvents))
+    setEvents(updated)
+    localStorage.setItem('ridni_custom_events', JSON.stringify(updated))
     resetForm(); alert('Збережено!')
+  }
+
+  const resetToDefault = () => {
+    if (confirm('УВАГА! Це видалить усі ваші зміни і поверне стандартні фото. Продовжити?')) {
+      localStorage.removeItem('ridni_custom_events')
+      setEvents(defaultEvents)
+      resetForm()
+    }
   }
 
   if (!isAuth) {
@@ -84,10 +81,10 @@ export default function Admin({ events, setEvents, goHome }) {
       <div className="admin-login">
         <form onSubmit={handleLogin} className="admin-login-box">
           <h2>RIDNI CMS</h2>
-          <input type="password" placeholder="••••••••" value={password} onChange={e => setPassword(e.target.value)} autoFocus />
-          {error && <span className="admin-error">{error}</span>}
-          <button type="submit" className="btn-primary">Увійти</button>
-          <button type="button" onClick={goHome} className="btn-text">← На головну</button>
+          <input type="password" placeholder="Пароль" value={password} onChange={e => setPassword(e.target.value)} autoFocus />
+          {error && <p style={{color: 'red', fontSize: '12px'}}>{error}</p>}
+          <button type="submit" className="btn-primary" style={{width: '100%', marginTop: '16px'}}>Увійти</button>
+          <button type="button" onClick={goHome} className="back-btn" style={{marginTop: '16px', width: '100%', justifyContent: 'center'}}>← На головну</button>
         </form>
       </div>
     )
@@ -96,75 +93,48 @@ export default function Admin({ events, setEvents, goHome }) {
   return (
     <div className="admin-layout">
       <aside className="admin-sidebar">
-        <div className="admin-sidebar-header">
-          <h2>Керування</h2>
-          <button onClick={resetForm} className="btn-add">+ Створити</button>
+        <div style={{ padding: '24px', borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between' }}>
+          <h2 style={{ fontSize: '16px' }}>Події</h2>
+          <button onClick={resetForm} className="btn-primary" style={{ padding: '4px 12px', fontSize: '12px' }}>+ Нова</button>
         </div>
-        
-        <div className="admin-stats">
-          <div><span>{events.length}</span> Подій</div>
-          <div><span>{totalPhotosCount}</span> Фото</div>
-        </div>
-
-        <div className="admin-event-list">
+        <div className="admin-event-list" style={{ flex: 1, overflowY: 'auto' }}>
           {events.map(e => (
             <div key={e.id} className={`admin-event-item ${editingId === e.id ? 'active' : ''}`} onClick={() => startEdit(e)}>
               <img src={e.cover} alt="" />
-              <div><strong>{e.name}</strong><span>{e.photos.length} фото</span></div>
+              <div><strong>{e.name}</strong><br/><span style={{ fontSize: '11px', color: 'var(--muted)' }}>{e.photos.length} фото</span></div>
             </div>
           ))}
         </div>
-        <button onClick={goHome} className="btn-logout">На сайт →</button>
+        <div style={{ padding: '20px', borderTop: '1px solid var(--border)' }}>
+          <button onClick={resetToDefault} style={{ width: '100%', padding: '10px', marginBottom: '10px', background: 'transparent', border: '1px solid red', color: 'red', cursor: 'pointer', fontSize: '12px' }}>Скинути до стандартних</button>
+          <button onClick={goHome} style={{ width: '100%', padding: '10px', background: 'var(--ink)', color: '#fff', border: 'none', cursor: 'pointer' }}>На сайт →</button>
+        </div>
       </aside>
 
       <main className="admin-main">
         <form onSubmit={handleSave} className="admin-editor-form">
-          <div className="admin-editor-header">
-            <h2>{editingId ? 'Редагування' : 'Нова подія'}</h2>
-            <div style={{ display: 'flex', gap: '8px' }}>
-              <button type="submit" className="btn-primary">Зберегти зміни</button>
-            </div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '30px' }}>
+            <h2 style={{ fontFamily: 'var(--serif)' }}>{editingId ? 'Редагування' : 'Нова подія'}</h2>
+            <button type="submit" className="btn-primary">Зберегти</button>
           </div>
 
-          <div className="admin-grid-2">
-            <div className="admin-group">
-              <label>Назва</label>
-              <input type="text" value={name} onChange={e => setName(e.target.value)} required />
-            </div>
-            <div className="admin-group">
-              <label>Дата</label>
-              <input type="text" value={date} onChange={e => setDate(e.target.value)} />
-            </div>
-          </div>
-
-          <div className="admin-grid-2">
-             <div className="admin-group">
-              <label>Локація</label>
-              <input type="text" value={location} onChange={e => setLocation(e.target.value)} />
-            </div>
-            <div className="admin-group">
-              <label>Обкладинка</label>
-              <input type="file" accept="image/*" onChange={handleCover} />
-              {cover && <img src={cover} className="admin-cover-preview" alt="cover" />}
-            </div>
+          <div className="admin-group"><label>Назва</label><input type="text" value={name} onChange={e => setName(e.target.value)} required /></div>
+          <div className="admin-group"><label>Дата</label><input type="text" value={date} onChange={e => setDate(e.target.value)} /></div>
+          <div className="admin-group"><label>Локація</label><input type="text" value={location} onChange={e => setLocation(e.target.value)} /></div>
+          <div className="admin-group"><label>Опис</label><textarea value={description} onChange={e => setDescription(e.target.value)} rows="2"></textarea></div>
+          
+          <div className="admin-group">
+            <label>Обкладинка</label>
+            <input type="file" accept="image/*" onChange={handleCover} />
+            {cover && <img src={cover} style={{ height: '80px', marginTop: '10px' }} alt="cover" />}
           </div>
 
           <div className="admin-group">
-            <label>Опис</label>
-            <textarea value={description} onChange={e => setDescription(e.target.value)} rows="2"></textarea>
-          </div>
-
-          <div className="admin-group">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <label>Фотографії ({photos.length})</label>
-              {photos.length > 0 && <button type="button" onClick={handleClearAllPhotos} className="btn-text" style={{color: '#e11d48'}}>Очистити всі</button>}
-            </div>
-            
+            <label>Фотографії в альбом ({photos.length})</label>
             <div className="admin-upload-zone">
               <input type="file" accept="image/*" multiple webkitdirectory="true" directory="true" onChange={handlePhotos} disabled={loading} />
-              <p>{loading ? progress : 'Натисніть або перетягніть папку/файли сюди'}</p>
+              <p>{loading ? progress : 'Натисніть, щоб вибрати папку або багато файлів'}</p>
             </div>
-
             <div className="admin-photos-manager">
               {photos.map(p => (
                 <div key={p.id} className="admin-photo-thumb">

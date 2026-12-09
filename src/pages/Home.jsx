@@ -10,12 +10,8 @@ export default function Home({ events, favorites, setFavorites }) {
 
   const share = async () => {
     const url = window.location.href
-    if (navigator.share) {
-      try { await navigator.share({ title: 'RIDNI', url }) } catch {}
-    } else {
-      try { await navigator.clipboard.writeText(url); alert('Посилання скопійовано') }
-      catch { prompt('Скопіюйте посилання:', url) }
-    }
+    if (navigator.share) { try { await navigator.share({ title: 'RIDNI', url }) } catch {} }
+    else { try { await navigator.clipboard.writeText(url); alert('Скопійовано') } catch {} }
   }
 
   return (
@@ -26,6 +22,7 @@ export default function Home({ events, favorites, setFavorites }) {
           <div className="hero-immersive-bg">
             {!imgError && <img src={`${baseUrl}images/logo/ridni-logo.jpg`} alt="RIDNI" className="hero-img" onError={() => setImgError(true)} />}
           </div>
+          <div className="hero-overlay"></div>
           <div className="hero-content-bottom">
             <h1 className="hero-title-text">Фотозвіт з подій</h1>
             <p className="hero-subtitle-text">Українська спільнота в Лондоні</p>
