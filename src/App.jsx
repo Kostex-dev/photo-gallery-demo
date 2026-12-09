@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import Home from './pages/Home'
 import Album from './pages/Album'
 import Admin from './pages/Admin'
-import { events as defaultEvents, getEventById as getDefaultEvent } from './data/events'
+import { events as defaultEvents } from './data/events'
 import './styles/main.css'
 
 const parseHash = () => {
@@ -15,8 +15,10 @@ const parseHash = () => {
 
 export default function App() {
   const [route, setRoute] = useState(parseHash)
+  
+  // Завантажуємо стандартні + додані події
   const [events, setEvents] = useState(() => {
-    const saved = localStorage.getItem('ridni_events')
+    const saved = localStorage.getItem('ridni_custom_events')
     return saved ? JSON.parse(saved) : defaultEvents
   })
 
@@ -29,9 +31,11 @@ export default function App() {
   if (route.page === 'admin') {
     return <Admin events={events} setEvents={setEvents} goHome={() => window.location.hash = '#/'} />
   }
+  
   if (route.page === 'album') {
     const event = events.find(e => e.id === route.id)
     if (event) return <Album event={event} />
   }
+  
   return <Home events={events} />
 }
