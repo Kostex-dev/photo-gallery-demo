@@ -2127,3 +2127,51 @@ button { font-family: inherit; }
   .admin-grid-2 { grid-template-columns: 1fr; gap: 0; }
   .admin-editor-header { flex-direction: column; align-items: flex-start; gap: 16px; }
 }
+
+/* =========================================
+   MODALS (Favorites & Contacts)
+   ========================================= */
+.modal-overlay { position: fixed; inset: 0; background: rgba(10,10,10,0.8); backdrop-filter: blur(5px); z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 20px; animation: fadeIn 0.3s ease; }
+.modal-content { background: var(--bg); width: 100%; max-width: 600px; border-radius: 12px; padding: 32px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); max-height: 80vh; overflow-y: auto; position: relative; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+.modal-header h2 { font-family: var(--serif); font-size: 28px; margin: 0; color: var(--ink); }
+.modal-close { background: none; border: none; font-size: 32px; cursor: pointer; line-height: 1; color: var(--muted); }
+.modal-close:hover { color: var(--ink); }
+.modal-empty { text-align: center; color: var(--muted); padding: 40px 0; }
+.modal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
+.modal-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
+.contact-modal p { font-size: 16px; color: var(--muted); margin-bottom: 24px; text-align: center; }
+.contact-links { display: flex; flex-direction: column; gap: 12px; }
+.btn-outline { border: 1px solid var(--ink); color: var(--ink); padding: 14px; text-align: center; text-decoration: none; border-radius: 4px; font-weight: 600; transition: all 0.2s; }
+.btn-outline:hover { background: var(--ink); color: var(--bg); }
+
+/* =========================================
+   ADMIN V2: Stats, Dropzone, Mobile
+   ========================================= */
+.admin-stats { display: flex; gap: 16px; padding: 16px 24px; background: #f4f3ed; border-bottom: 1px solid var(--border); }
+.admin-stats div { font-size: 12px; color: var(--muted); text-transform: uppercase; font-family: var(--mono); }
+.admin-stats span { display: block; font-size: 20px; color: var(--ink); font-family: var(--serif); }
+
+.admin-upload-zone { border: 2px dashed var(--border); border-radius: 8px; padding: 32px; text-align: center; position: relative; background: #fafafa; margin-bottom: 16px; cursor: pointer; transition: all 0.2s; }
+.admin-upload-zone:hover { border-color: var(--forest); background: #f4f3ed; }
+.admin-upload-zone input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+.admin-upload-zone p { font-family: var(--mono); font-size: 13px; color: var(--muted); margin: 0; pointer-events: none; }
+
+.admin-photos-manager { display: flex; flex-wrap: wrap; gap: 12px; padding: 16px; background: #fff; border: 1px solid var(--border); border-radius: 8px; min-height: 60px; }
+
+@media (max-width: 768px) {
+  .admin-layout { flex-direction: column; height: auto; }
+  .admin-sidebar { width: 100%; height: auto; position: static; max-height: 40vh; display: flex; flex-direction: column; }
+  .admin-sidebar-header { padding: 16px; }
+  .admin-stats { padding: 12px 16px; }
+  .admin-event-list { flex: 1; overflow-y: auto; }
+  .admin-main { padding: 20px 16px; }
+  .admin-editor-form { padding: 20px; }
+  .admin-grid-2 { grid-template-columns: 1fr; gap: 0; }
+  .admin-editor-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .admin-editor-header button { width: 100%; }
+  
+  /* Модалки на телефоні */
+  .modal-content { padding: 20px; max-height: 90vh; }
+  .modal-grid { grid-template-columns: repeat(2, 1fr); }
+}

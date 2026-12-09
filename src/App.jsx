@@ -8,10 +8,7 @@ import './styles/main.css'
 const parseHash = () => {
   const h = window.location.hash.replace(/^#\/?/, '')
   const parts = h.split('/').filter(Boolean)
-  
-  // Секретний маршрут для адмінки
   if (parts[0] === 'secure-panel-99') return { page: 'admin' }
-  
   if (parts[0] === 'event' && parts[1]) return { page: 'album', id: parts[1] }
   return { page: 'home' }
 }
@@ -23,6 +20,14 @@ export default function App() {
     const saved = localStorage.getItem('ridni_custom_events')
     return saved ? JSON.parse(saved) : defaultEvents
   })
+
+  const [favorites, setFavorites] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('ridni_favs') || '[]') } catch { return [] }
+  })
+
+  useEffect(() => {
+    localStorage.setItem('ridni_favs', JSON.stringify(favorites))
+  }, [favorites])
 
   useEffect(() => {
     const onHash = () => { setRoute(parseHash()); window.scrollTo(0, 0) }
@@ -36,8 +41,8 @@ export default function App() {
   
   if (route.page === 'album') {
     const event = events.find(e => e.id === route.id)
-    if (event) return <Album event={event} />
+    if (event) return <Album event={event} favorites={favorites} setFavorites={setFavorites} />
   }
   
-  return <Home events={events} />
+  return <Home events={events} favorites={favorites} setFavorites={setFavorites} />
 }

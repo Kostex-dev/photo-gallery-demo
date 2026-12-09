@@ -5,18 +5,11 @@ import Lightbox from '../components/Lightbox'
 import ReviewSection from '../components/ReviewSection'
 import Footer from '../components/Footer'
 
-export default function Album({ event }) {
+export default function Album({ event, favorites, setFavorites }) {
   const [active, setActive] = useState(null)
-  const [favorites, setFavorites] = useState(() => {
-    try { return JSON.parse(localStorage.getItem('favs-all') || '[]') } catch { return [] }
-  })
 
   const toggleFavorite = (id) => {
-    setFavorites(prev => {
-      const next = prev.includes(id) ? prev.filter(f => f !== id) : [...prev, id]
-      localStorage.setItem('favs-all', JSON.stringify(next))
-      return next
-    })
+    setFavorites(prev => prev.includes(id) ? prev.filter(f => f !== id) : [...prev, id])
   }
 
   const share = async () => {
@@ -29,32 +22,22 @@ export default function Album({ event }) {
     }
   }
 
-  const goBack = () => { window.location.hash = '#/' }
-
   return (
     <div className="app">
-      <Header onShare={share} favoritesCount={favorites.length} showBack onBack={goBack} />
+      <Header onShare={share} favorites={favorites} showBack onBack={() => window.location.hash = '#/'} allPhotos={event.photos} />
       <main>
         <section className="album-hero">
           <div className="album-meta">
-            <span>{event.date}</span>
-            <span className="dot">•</span>
-            <span>{event.location}</span>
-            <span className="dot">•</span>
-            <span>{event.photos.length} фото</span>
+            <span>{event.date}</span><span className="dot">•</span><span>{event.location}</span><span className="dot">•</span><span>{event.photos.length} фото</span>
           </div>
           <h1 className="album-title">{event.name}</h1>
           <p className="album-desc">{event.description}</p>
         </section>
-        
         <Gallery photos={event.photos} onOpen={setActive} favorites={favorites} onToggleFavorite={toggleFavorite} />
         <ReviewSection />
       </main>
       <Footer />
-      
-      {active !== null && (
-        <Lightbox photos={event.photos} index={active} onClose={() => setActive(null)} onChange={setActive} />
-      )}
+      {active !== null && <Lightbox photos={event.photos} index={active} onClose={() => setActive(null)} onChange={setActive} />}
     </div>
   )
 }

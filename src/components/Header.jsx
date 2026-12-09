@@ -1,7 +1,11 @@
 import { useState, useEffect } from 'react'
+import FavoritesModal from './FavoritesModal'
+import ContactModal from './ContactModal'
 
-export default function Header({ onShare, favoritesCount, showBack, onBack }) {
+export default function Header({ onShare, favorites, showBack, onBack, allPhotos }) {
   const [scrolled, setScrolled] = useState(false)
+  const [showFavs, setShowFavs] = useState(false)
+  const [showContacts, setShowContacts] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50)
@@ -9,35 +13,40 @@ export default function Header({ onShare, favoritesCount, showBack, onBack }) {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  const favPhotos = allPhotos ? allPhotos.filter(p => favorites.includes(p.id)) : []
+
   return (
-    <header className={`header ${!scrolled && !showBack ? 'header-transparent' : ''}`}>
-      <div className="header-inner">
-        {showBack ? (
-          <button className="back-btn" onClick={onBack}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-            Усі події
-          </button>
-        ) : (
-          <a className="logo-mini-text" href="#/">
-            RIDNI
-          </a>
-        )}
-        
-        <div className="header-actions">
-          <button className="btn-minimal" onClick={onShare}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
-            <span>Поділитися</span>
-          </button>
-          <button className="btn-minimal">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-            <span>Обране {favoritesCount > 0 && `(${favoritesCount})`}</span>
-          </button>
-          <a href="mailto:hello@ridni.london" className="btn-minimal btn-solid">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-            <span>Контакти</span>
-          </a>
+    <>
+      <header className={`header ${!scrolled && !showBack ? 'header-transparent' : ''}`}>
+        <div className="header-inner">
+          {showBack ? (
+            <button className="back-btn" onClick={onBack}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              Усі події
+            </button>
+          ) : (
+            <a className="logo-mini-text" href="#/">RIDNI</a>
+          )}
+          
+          <div className="header-actions">
+            <button className="btn-minimal" onClick={onShare}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+              <span>Поділитися</span>
+            </button>
+            <button className="btn-minimal" onClick={() => setShowFavs(true)}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+              <span>Обране {favorites.length > 0 && `(${favorites.length})`}</span>
+            </button>
+            <button className="btn-minimal btn-solid" onClick={() => setShowContacts(true)}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <span>Контакти</span>
+            </button>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+
+      <FavoritesModal isOpen={showFavs} onClose={() => setShowFavs(false)} photos={favPhotos} />
+      <ContactModal isOpen={showContacts} onClose={() => setShowContacts(false)} />
+    </>
   )
 }
