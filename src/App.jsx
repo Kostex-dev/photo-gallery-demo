@@ -8,7 +8,10 @@ import './styles/main.css'
 const parseHash = () => {
   const h = window.location.hash.replace(/^#\/?/, '')
   const parts = h.split('/').filter(Boolean)
-  if (parts[0] === 'admin') return { page: 'admin' }
+  
+  // Секретний маршрут для адмінки
+  if (parts[0] === 'secure-panel-99') return { page: 'admin' }
+  
   if (parts[0] === 'event' && parts[1]) return { page: 'album', id: parts[1] }
   return { page: 'home' }
 }
@@ -16,7 +19,6 @@ const parseHash = () => {
 export default function App() {
   const [route, setRoute] = useState(parseHash)
   
-  // Завантажуємо стандартні + додані події
   const [events, setEvents] = useState(() => {
     const saved = localStorage.getItem('ridni_custom_events')
     return saved ? JSON.parse(saved) : defaultEvents
