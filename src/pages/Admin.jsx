@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { compressImage } from '../utils/imageUtils'
-import { events as defaultEvents } from '../data/events'
 
 export default function Admin({ events, setEvents, goHome }) {
   const [isAuth, setIsAuth] = useState(false)
@@ -68,14 +67,6 @@ export default function Admin({ events, setEvents, goHome }) {
     resetForm(); alert('Збережено!')
   }
 
-  const resetToDefault = () => {
-    if (confirm('УВАГА! Це видалить усі ваші зміни і поверне стандартні фото. Продовжити?')) {
-      localStorage.removeItem('ridni_custom_events')
-      setEvents(defaultEvents)
-      resetForm()
-    }
-  }
-
   if (!isAuth) {
     return (
       <div className="admin-login">
@@ -106,7 +97,6 @@ export default function Admin({ events, setEvents, goHome }) {
           ))}
         </div>
         <div style={{ padding: '20px', borderTop: '1px solid var(--border)' }}>
-          <button onClick={resetToDefault} style={{ width: '100%', padding: '10px', marginBottom: '10px', background: 'transparent', border: '1px solid red', color: 'red', cursor: 'pointer', fontSize: '12px' }}>Скинути до стандартних</button>
           <button onClick={goHome} style={{ width: '100%', padding: '10px', background: 'var(--ink)', color: '#fff', border: 'none', cursor: 'pointer' }}>На сайт →</button>
         </div>
       </aside>
